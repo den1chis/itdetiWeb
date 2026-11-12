@@ -357,7 +357,13 @@
       '.staff-note{border-top:1px solid var(--border,#e6e8ee);padding:8px 0}',
       '.staff-note-text{white-space:pre-wrap;overflow-wrap:anywhere}',
       '.staff-toast{position:fixed;right:16px;bottom:16px;z-index:9999;padding:12px 16px;border-radius:10px;background:#16a34a;color:#fff;max-width:360px}',
-      '.staff-toast.error{background:#dc2626}'
+      '.staff-toast.error{background:#dc2626}',
+      // На телефоне нижнее меню скрывает «Выйти» из боковой панели: кнопка в шапке; значки — по разделу.
+      '#mobileLogout{display:none}',
+      '@media (max-width:760px){#mobileLogout{display:inline-block}' +
+        '.nav button[data-page=schedule]::before{content:"▦"!important}' +
+        '.nav button[data-page=students]::before{content:"♙"!important}' +
+        '.nav button[data-page=platform]::before{content:"↗"!important}}'
     ].join('\n');
     document.head.appendChild(style);
   }
@@ -382,6 +388,7 @@
     schedule();
   }
 
+  document.getElementById('mobileLogout').onclick = function () { document.getElementById('logout').onclick(); };
   document.getElementById('logout').onclick = async function () {
     var token = localStorage.getItem(REFRESH);
     if (token) {
