@@ -106,7 +106,7 @@
     var manual = el('input', { type: 'radio', name: 'itdsPw', value: 'manual' });
     var generate = el('input', { type: 'radio', name: 'itdsPw', value: 'generate' });
     generate.checked = true;
-    var password = el('input', { type: 'text', minlength: '8', maxlength: '72', 'aria-label': 'Пароль', placeholder: 'не короче 8 символов', autocomplete: 'new-password' });
+    var password = el('input', { type: 'password', minlength: '8', maxlength: '72', 'aria-label': 'Пароль', placeholder: 'не короче 8 символов', autocomplete: 'new-password' });
     password.disabled = true;
     manual.onchange = generate.onchange = function () { password.disabled = !manual.checked; if (manual.checked) password.focus(); };
     var result = el('div');
@@ -375,7 +375,7 @@
       '#staffView .itds-gap{margin-top:18px}',
       '#staffView .itds-list{margin:6px 0 0 18px;padding:0}',
       '#staffView .itds-pick{max-height:320px;overflow:auto;border:1px solid var(--border,#e6e8ee);border-radius:10px;padding:8px 12px;margin-top:8px}',
-      '#staffView .itds-assign input[type=search],#staffView .form-group input[type=text],#staffView .form-group input[type=email]{width:100%;max-width:420px;padding:9px 10px;border:1px solid var(--border,#e6e8ee);border-radius:10px;font:inherit;box-sizing:border-box}',
+      '#staffView .itds-assign input[type=search],#staffView .form-group input[type=text],#staffView .form-group input[type=email],#staffView .form-group input[type=password]{width:100%;max-width:420px;padding:9px 10px;border:1px solid var(--border,#e6e8ee);border-radius:10px;font:inherit;box-sizing:border-box}',
       '#staffView .itds-once{background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:12px;margin-top:12px}',
       '#staffView .itds-secret{font-size:16px;letter-spacing:1px}'
     ].join('\n');
@@ -410,6 +410,8 @@
     var originalLoadPage = window.loadPage;
     window.loadPage = async function (page) {
       if (page === 'staffView') { S.selected = null; return load(); }
+      // Уход из раздела: показанный один раз пароль нового сотрудника убирается из DOM.
+      if (root) root.textContent = '';
       return originalLoadPage.apply(this, arguments);
     };
 
