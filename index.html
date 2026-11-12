@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#111827">
     <title>ITdeti — Вход</title>
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026111202">
-    <link rel="stylesheet" href="mobile.css?v=2026111202">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026111301">
+    <link rel="stylesheet" href="mobile.css?v=2026111301">
 
     <style>
         * {
@@ -325,8 +325,17 @@ document
                 }
 
 
+                // Ночь 5: админ — app.html (как раньше), преподаватель и методист — staff.html.
+                let page = "app.html";
+                try {
+                    const meResponse = await fetch(`${API}/auth/me`, { headers: { Authorization: `Bearer ${data.access_token}` } });
+                    const me = meResponse.ok ? await meResponse.json() : null;
+                    const roles = me && Array.isArray(me.roles) && me.roles.length ? me.roles : [me && me.role];
+                    if (me && !roles.includes("admin")) page = "staff.html";
+                } catch (_) { /* app.html сам перенаправит */ }
+
                 location.href =
-                    "app.html";
+                    page;
 
             } catch (e) {
 

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<!-- CRM для преподавателя и методиста (ночь 5). Админ отсюда сразу уходит на app.html.
+     После правки любого .css/.js поменяйте ?v=… у ВСЕХ подключений (app.html, index.html, staff.html). -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026111301">
+<link rel="stylesheet" href="mobile.css?v=2026111301">
+<link rel="stylesheet" href="app.css?v=2026111301">
+<title>ITdeti</title>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">ITdeti</div>
+    <nav class="nav"></nav>
+    <div class="sidebar-footer">
+      <div class="staff-muted" id="staffName"></div>
+      <button class="logout" id="logout" type="button">Выйти</button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="page-header">
+      <div>
+        <h1 id="pageTitle">ITdeti</h1>
+        <p id="pageSubtitle"></p>
+      </div>
+    </header>
+    <section class="view active" id="staffRoot">
+      <div class="empty">Загрузка…</div>
+    </section>
+  </main>
+</div>
+<div id="staffToast" class="staff-toast" role="status" hidden></div>
+<script src="staff-app.js?v=2026111301"></script>
+<script src="handoff.js?v=2026111301"></script>
+</body>
+</html>
