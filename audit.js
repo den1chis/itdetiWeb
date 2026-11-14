@@ -25,7 +25,11 @@
     staff_enabled: 'Сотрудник: включён',
     student_deleted: 'Удаление ученика',
     payment_deleted: 'Удаление платежа',
-    expense_deleted: 'Удаление расхода'
+    expense_deleted: 'Удаление расхода',
+    teacher_assigned: 'Назначение преподавателя',
+    teacher_assigned_bulk: 'Назначение учеников преподавателю',
+    handoff_issued: 'Переход на платформу: код выдан',
+    handoff_used: 'Переход на платформу: вход по коду'
   };
   var ROLE_NAMES = { admin: 'админ', teacher: 'преподаватель', methodist: 'методист' };
 
@@ -77,6 +81,12 @@
     if (d.amount) parts.push(Number(d.amount).toLocaleString('ru-RU') + ' ₸');
     if (d.category) parts.push('категория ' + d.category);
     if (item.action === 'staff_roles_changed') parts.push(roles(d.before) + ' → ' + roles(d.after));
+    else if (item.action === 'teacher_assigned') parts.push((d.before || 'не назначен') + ' → ' + (d.after || 'не назначен'));
+    else if (item.action === 'teacher_assigned_bulk') {
+      parts.push('учеников: ' + (d.count || 0) + (Array.isArray(d.students) ? ' (' + d.students.join(', ') + ')' : ''));
+      if (Array.isArray(d.reassigned) && d.reassigned.length) parts.push('переназначены: ' + d.reassigned.join(', '));
+    }
+    else if (d.target) parts.push('куда: ' + (String(d.target).indexOf('student:') === 0 ? 'профиль ученика' : d.target === 'catalog' ? 'курсы' : 'платформа'));
     else if (d.roles) parts.push(roles(d.roles));
     if (item.action === 'login_locked') {
       parts.push((d.scope === 'email' ? 'для всех новых адресов' : 'для этого адреса') + (d.minutes ? ', ' + d.minutes + ' мин' : ''));

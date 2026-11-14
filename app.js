@@ -4988,9 +4988,21 @@ async function boot() {
 
     try {
 
-        await api(
-            "/auth/me"
-        );
+        const me =
+            await api(
+                "/auth/me"
+            );
+
+        // Ночь 5: преподаватель и методист работают на отдельной странице staff.html (свои разделы, без денег).
+        const roles =
+            me && Array.isArray(me.roles) && me.roles.length
+                ? me.roles
+                : [me && me.role];
+
+        if (!roles.includes("admin")) {
+            location.replace("staff.html");
+            return;
+        }
 
         await loadDashboard();
 
