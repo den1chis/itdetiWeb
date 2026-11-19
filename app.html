@@ -12,17 +12,18 @@
 
 <!-- ВАЖНО: после правки любого .css/.js поменяйте ?v=… у ВСЕХ подключений
      (в app.html и index.html), иначе телефон может взять старый файл из кэша. -->
-<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026112001">
-<link rel="stylesheet" href="mobile.css?v=2026112001">
-<link rel="stylesheet" href="calendar.css?v=2026112001">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=2026112002">
+<link rel="stylesheet" href="mobile.css?v=2026112002">
+<link rel="stylesheet" href="calendar.css?v=2026112002">
 
 <title>
     ITdeti
 </title>
 
 
-<link rel="stylesheet" href="app.css?v=2026112001">
-<link rel="stylesheet" href="tasks.css?v=2026112001">
+<link rel="stylesheet" href="app.css?v=2026112002">
+<link rel="stylesheet" href="tasks.css?v=2026112002">
+<link rel="stylesheet" href="finance.css?v=2026112002">
 
 </head>
 
@@ -362,101 +363,28 @@
     id="finance"
     class="view"
 >
+<!-- Ночь 6: страница строится finance-v2.js. Порядок: период → сводка → накопления → история → регулярные.
+     Кнопки #addPayment / #addExpense остаются здесь: app.js вешает на них обработчики при загрузке. -->
+<div class="fin-page">
 
+    <div class="fin-period" id="finPeriod"></div>
 
-<div
-    id="financeStats"
-    class="finance-grid"
-></div>
+    <div class="fin-range" id="finRange" hidden></div>
 
+    <div class="fin-period-actions">
+        <button class="btn primary" id="addPayment">+ Оплата</button>
+        <button class="btn" id="addExpense">+ Расход</button>
+    </div>
 
-<div
-    class="toolbar"
-    style="margin-top:14px"
->
+    <div class="fin-summary" id="finSummary"></div>
 
-    <button
-        class="btn primary"
-        id="addPayment"
-    >
-        + Оплата
-    </button>
+    <div class="fin-block" id="finSavings"></div>
 
-    <button
-        class="btn"
-        id="addExpense"
-    >
-        + Расход
-    </button>
+    <div class="fin-block" id="finHistory"></div>
+
+    <div class="fin-recurring" id="finRecurring"></div>
 
 </div>
-
-
-<div class="dashboard-grid">
-
-
-<div class="card card-padding">
-
-<div class="section-title">
-    Операции
-</div>
-
-
-<div class="table-wrap">
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>
-    Тип
-</th>
-
-<th>
-    Сумма
-</th>
-
-<th>
-    Дата
-</th>
-
-<th>
-    Описание
-</th>
-
-</tr>
-
-</thead>
-
-
-<tbody
-    id="transactions"
-></tbody>
-
-</table>
-
-</div>
-
-</div>
-
-
-<div class="card card-padding">
-
-<div class="section-title">
-    Расходы по категориям
-</div>
-
-<div
-    id="expenseCategories"
-></div>
-
-</div>
-
-
-</div>
-
 </section>
 
 
@@ -563,19 +491,19 @@
 </div>
 
 
-<script src="app.js?v=2026112001"></script>
+<script src="app.js?v=2026112002"></script>
 
 
 <script>/* ITDETI_FRONTEND_FINAL_V1 */</script>
 
-<script src="masterclass.js?v=2026112001"></script>
-<script src="schedule-v2.js?v=2026112001"></script>
-<script src="finance-v2.js?v=2026112001"></script>
-<script src="lms.js?v=2026112001"></script>
-<script src="tasks.js?v=2026112001"></script>
-<script src="student-access.js?v=2026112001"></script>
-<script src="audit.js?v=2026112001"></script>
-<script src="handoff.js?v=2026112001"></script>
-<script src="staff-admin.js?v=2026112001"></script>
+<script src="masterclass.js?v=2026112002"></script>
+<script src="schedule-v2.js?v=2026112002"></script>
+<script src="finance-v2.js?v=2026112002"></script>
+<script src="lms.js?v=2026112002"></script>
+<script src="tasks.js?v=2026112002"></script>
+<script src="student-access.js?v=2026112002"></script>
+<script src="audit.js?v=2026112002"></script>
+<script src="handoff.js?v=2026112002"></script>
+<script src="staff-admin.js?v=2026112002"></script>
 </body>
 </html>
