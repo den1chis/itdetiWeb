@@ -126,7 +126,7 @@
       <div class="form">
         ${isIncome ? `<div class="form-group"><label>Ученик</label><input value="${esc(item.student_name || '')}" disabled></div>` : ''}
         <div class="form-row">
-          <div class="form-group"><label>Сумма</label><input id="finEditAmount" type="number" min="0.01" step="0.01" value="${current.amount}"></div>
+          <div class="form-group"><label>Сумма</label><input id="finEditAmount" type="number" min="0.01" step="0.01" value="${esc(current.amount)}"></div>
           <div class="form-group"><label>Способ</label><select id="finEditMethod">${Object.entries(METHOD_LABELS).map(([v,l])=>`<option value="${v}" ${current.payment_method===v?'selected':''}>${l}</option>`).join('')}</select></div>
         </div>
         ${!isIncome ? `<div class="form-row"><div class="form-group"><label>Категория</label><select id="finEditCategory">${Object.entries(CATEGORY_LABELS).map(([v,l])=>`<option value="${v}" ${current.category===v?'selected':''}>${l}</option>`).join('')}</select></div><div class="form-group"><label>Дата</label><input id="finEditDate" type="date" value="${dateValue}"></div></div>` : `<div class="form-group"><label>Дата и время</label><input id="finEditDate" type="datetime-local" value="${dateValue}"></div>`}
@@ -153,7 +153,7 @@
       if (!current) throw new Error('Поступление не найдено');
     } catch (e) { window.appNotify(e.message); return; }
     const body = `<div class="form">
-      <div class="form-group"><label>Сумма</label><input id="riEditAmount" type="number" min="0.01" step="0.01" value="${current.amount}"></div>
+      <div class="form-group"><label>Сумма</label><input id="riEditAmount" type="number" min="0.01" step="0.01" value="${esc(current.amount)}"></div>
       <div class="form-row"><div class="form-group"><label>Способ</label><select id="riEditMethod">${Object.entries(METHOD_LABELS).map(([v,l])=>`<option value="${v}" ${current.payment_method===v?'selected':''}>${l}</option>`).join('')}</select></div><div class="form-group"><label>Дата получения</label><input id="riEditDate" type="date" value="${current.received_date}"></div></div>
       <div class="form-group"><label>Комментарий</label><input id="riEditComment" value="${esc(current.comment || '')}"></div>
       <div class="form-actions"><button class="btn" id="riEditCancel">Отмена</button><button class="btn primary" id="riEditSave">Сохранить</button></div>
@@ -187,7 +187,7 @@
   async function recordRecurringIncome(item) {
     const body = `<div class="form">
       <div class="form-group"><label>Доход</label><input value="${esc(item.name)}" disabled></div>
-      <div class="form-row"><div class="form-group"><label>Плановая сумма</label><input value="${money(item.amount)}" disabled></div><div class="form-group"><label>Фактически получил</label><input id="riAmount" type="number" min="0.01" step="0.01" value="${item.amount}"></div></div>
+      <div class="form-row"><div class="form-group"><label>Плановая сумма</label><input value="${money(item.amount)}" disabled></div><div class="form-group"><label>Фактически получил</label><input id="riAmount" type="number" min="0.01" step="0.01" value="${esc(item.amount)}"></div></div>
       <div class="form-row"><div class="form-group"><label>Дата получения</label><input id="riDate" type="date" value="${isoDay(new Date())}"></div><div class="form-group"><label>Способ</label><select id="riMethod">${Object.entries(METHOD_LABELS).map(([v,l])=>`<option value="${v}" ${item.payment_method===v?'selected':''}>${l}</option>`).join('')}</select></div></div>
       <div class="form-group"><label>Комментарий</label><input id="riComment" value="${esc(item.description || '')}" placeholder="Например: зарплата за сентябрь"></div>
       <div class="form-actions"><button class="btn" id="riCancel">Отмена</button><button class="btn primary" id="riSave">Подтвердить получение</button></div>
@@ -650,8 +650,8 @@
   async function openRecurring(item=null) {
     const body = `<div class="form">
       <div class="form-group"><label>Название</label><input id="recName" value="${esc(item?.name||'')}" placeholder="Например: Аренда кабинета"></div>
-      <div class="form-row"><div class="form-group"><label>Категория</label><select id="recCategory">${Object.entries(CATEGORY_LABELS).filter(([v])=>!['car','food'].includes(v)).map(([v,l])=>`<option value="${v}" ${item?.category===v?'selected':''}>${l}</option>`).join('')}</select></div><div class="form-group"><label>Сумма</label><input id="recAmount" type="number" min="0.01" step="0.01" value="${item?.amount||''}"></div></div>
-      <div class="form-row"><div class="form-group"><label>День месяца</label><input id="recDay" type="number" min="1" max="31" value="${item?.day_of_month||1}"></div><div class="form-group"><label>Способ оплаты</label><select id="recMethod">${Object.entries(METHOD_LABELS).map(([v,l])=>`<option value="${v}" ${item?.payment_method===v?'selected':''}>${l}</option>`).join('')}</select></div></div>
+      <div class="form-row"><div class="form-group"><label>Категория</label><select id="recCategory">${Object.entries(CATEGORY_LABELS).filter(([v])=>!['car','food'].includes(v)).map(([v,l])=>`<option value="${v}" ${item?.category===v?'selected':''}>${l}</option>`).join('')}</select></div><div class="form-group"><label>Сумма</label><input id="recAmount" type="number" min="0.01" step="0.01" value="${esc(item?.amount||'')}"></div></div>
+      <div class="form-row"><div class="form-group"><label>День месяца</label><input id="recDay" type="number" min="1" max="31" value="${esc(item?.day_of_month||1)}"></div><div class="form-group"><label>Способ оплаты</label><select id="recMethod">${Object.entries(METHOD_LABELS).map(([v,l])=>`<option value="${v}" ${item?.payment_method===v?'selected':''}>${l}</option>`).join('')}</select></div></div>
       <div class="form-group"><label>Описание</label><input id="recDescription" value="${esc(item?.description||'')}"></div>
       ${item ? `<div class="form-group"><label><input id="recActive" type="checkbox" ${item.is_active?'checked':''}> Активен</label></div>`:''}
       <div class="form-actions"><button class="btn" id="recCancel">Отмена</button><button class="btn primary" id="recSave">Сохранить</button></div>
@@ -664,7 +664,7 @@
   async function openRecurringIncome(item=null) {
     const body = `<div class="form">
       <div class="form-group"><label>Название</label><input id="riName" value="${esc(item?.name||'')}" placeholder="Например: Зарплата в школе"></div>
-      <div class="form-row"><div class="form-group"><label>Плановая сумма</label><input id="riTemplateAmount" type="number" min="0.01" step="0.01" value="${item?.amount||''}"></div><div class="form-group"><label>День месяца</label><input id="riDay" type="number" min="1" max="31" value="${item?.day_of_month||1}"></div></div>
+      <div class="form-row"><div class="form-group"><label>Плановая сумма</label><input id="riTemplateAmount" type="number" min="0.01" step="0.01" value="${esc(item?.amount||'')}"></div><div class="form-group"><label>День месяца</label><input id="riDay" type="number" min="1" max="31" value="${esc(item?.day_of_month||1)}"></div></div>
       <div class="form-row"><div class="form-group"><label>Способ получения</label><select id="riTemplateMethod">${Object.entries(METHOD_LABELS).map(([v,l])=>`<option value="${v}" ${item?.payment_method===v?'selected':''}>${l}</option>`).join('')}</select></div><div class="form-group"><label>Описание</label><input id="riDescription" value="${esc(item?.description||'')}"></div></div>
       ${item ? `<div class="form-group"><label><input id="riActive" type="checkbox" ${item.is_active?'checked':''}> Активен</label></div>`:''}
       <div class="form-actions"><button class="btn" id="riTemplateCancel">Отмена</button><button class="btn primary" id="riTemplateSave">Сохранить</button></div>
