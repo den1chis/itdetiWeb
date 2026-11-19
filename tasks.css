@@ -29,7 +29,7 @@
 .itdt-quick .btn { white-space: nowrap; }
 
 /* ---------- карточка задачи ---------- */
-.itdt-card { position: relative; display: flex; align-items: flex-start; gap: 9px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--pc, #cbd5e1); border-radius: 10px; padding: 9px 10px 9px 9px; cursor: pointer; transition: box-shadow .15s, transform .15s, opacity .15s; }
+.itdt-card { position: relative; display: flex; align-items: flex-start; gap: 9px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--pc, #cbd5e1); border-radius: 10px; padding: 9px 10px 9px 9px; cursor: pointer; min-width: 0; max-width: 100%; box-sizing: border-box; transition: box-shadow .15s, transform .15s, opacity .15s; }
 .itdt-card:hover { box-shadow: 0 4px 14px rgba(20, 30, 60, .08); }
 .itdt-card.dragging { opacity: .45; }
 .itdt-card.overdue { background: #fffafa; }
@@ -41,9 +41,9 @@
 .itdt-card.done .itdt-check, .itdt-row.done .itdt-check { background: var(--pc, #94a3b8); color: #fff; }
 .itdt-check svg { width: 11px; height: 11px; }
 .itdt-card-body { flex: 1; min-width: 0; }
-.itdt-title { font-size: 13.5px; line-height: 1.35; font-weight: 600; overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+.itdt-title { font-size: 13.5px; line-height: 1.35; font-weight: 600; overflow-wrap: anywhere; word-break: break-word; hyphens: auto; -webkit-hyphens: auto; }
 .itdt-meta { display: flex; flex-wrap: wrap; gap: 4px 9px; margin-top: 3px; font-size: 11.5px; color: var(--muted); }
-.itdt-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.itdt-meta span { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .itdt-meta .itdt-late { color: var(--danger); font-weight: 600; }
 
 /* ---------- неделя ---------- */
@@ -69,7 +69,7 @@
 .itdt-col-num { font-size: 18px; font-weight: 800; margin-left: 4px; }
 .itdt-col.today .itdt-col-num { color: var(--primary); }
 .itdt-col-count { font-size: 11.5px; color: var(--muted); }
-.itdt-col-list { display: grid; gap: 7px; padding: 9px; align-content: start; flex: 1; }
+.itdt-col-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; padding: 9px; align-content: start; flex: 1; min-width: 0; }
 .itdt-add-inline { margin: 0 9px 9px; border: 1px dashed var(--border); border-radius: 9px; background: transparent; color: var(--muted); padding: 7px; font-size: 12.5px; cursor: pointer; text-align: left; }
 .itdt-add-inline:hover { color: var(--primary); border-color: var(--primary); }
 .itdt-empty-col { font-size: 12px; color: #aab1bf; text-align: center; padding: 14px 4px; }
