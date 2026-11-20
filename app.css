@@ -115,6 +115,13 @@ button:disabled {
 }
 
 
+.logo-mark {
+    width: 28px;
+    height: 28px;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
 .logo {
 
     font-size:
