@@ -29,7 +29,9 @@
     teacher_assigned: 'Назначение преподавателя',
     teacher_assigned_bulk: 'Назначение учеников преподавателю',
     handoff_issued: 'Переход на платформу: код выдан',
-    handoff_used: 'Переход на платформу: вход по коду'
+    handoff_used: 'Переход на платформу: вход по коду',
+    calendar_feed_issued: 'Календарь: выдана ссылка подписки',
+    calendar_feed_revoked: 'Календарь: ссылка подписки отозвана'
   };
   var ROLE_NAMES = { admin: 'админ', teacher: 'преподаватель', methodist: 'методист' };
 
